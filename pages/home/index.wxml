@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="top-chips">
+    <view class="chip" bindtap="goToPlan">训练</view>
+    <view class="chip" bindtap="goToRace">赛事</view>
+  </view>
+
+  <view class="hero-card hero-accent">
+    <view class="hero-title">{{heroMainText}}</view>
+    <view class="hero-subtitle">{{heroSubText}}</view>
+    <view class="metrics-row">
+      <view class="metric-item">
+        <view class="metric-label">当前周次</view>
+        <view class="metric-value">{{heroWeekText}}</view>
+      </view>
+      <view class="metric-item">
+        <view class="metric-label">完成进度</view>
+        <view class="metric-value">{{heroDoneText}}</view>
+      </view>
+      <view class="metric-item">
+        <view class="metric-label">目标赛事</view>
+        <view class="metric-value">{{targetRaceMetricText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="target-race-panel" wx:if="{{hasTargetRaces}}">
+    <view class="home-target-card" wx:for="{{targetRaces}}" wx:key="id" bindtap="goToRace">
+      <view class="target-icon">🎯</view>
+      <view class="target-main">
+        <view class="home-target-name">{{item.name}}</view>
+        <view class="home-target-count">{{item.countdownSummary}}</view>
+      </view>
+      <view class="home-target-weeks">{{item.weeksBadgeText}} ›</view>
+    </view>
+  </view>
+  <view class="card section-card" wx:if="{{!hasTargetRaces}}">
+    <view class="section-title">目标赛事倒计时</view>
+    <view class="empty-text">你还没有设置目标赛事，去赛事页添加后这里会自动展示倒计时。</view>
+  </view>
+
+  <view class="card section-card taper-reminder-card" wx:if="{{showTaperReminder}}" bindtap="goToTaperGuide">
+    <view class="row">
+      <view class="section-title">赛前减量提醒</view>
+      <view class="taper-reminder-link">查看指南 ›</view>
+    </view>
+    <view class="taper-reminder-race">{{taperReminderRaceName}}</view>
+    <view class="taper-reminder-text">{{taperReminderText}}</view>
+  </view>
+
+  <view class="card section-card">
+    <view class="card-head">
+      <view class="section-title">今日训练</view>
+      <text class="tag" wx:if="{{hasTodaySession}}">{{todayTask.templateName}}</text>
+    </view>
+    <block wx:if="{{hasTodaySession}}">
+      <view class="row">
+        <view class="task-type">{{todaySessionTypeText}}</view>
+        <view class="task-day">第{{todayTask.week}}周 · {{todayTask.session.day_label}}</view>
+      </view>
+      <view class="task-desc">{{todaySessionDescText}}</view>
+      <view class="task-detail">
+        <view class="task-item">
+          <text class="task-item-label">距离</text>
+          <text class="task-item-value">{{todayDistanceText}}</text>
+        </view>
+        <view class="task-item">
+          <text class="task-item-label">配速</text>
+          <text class="task-item-value">{{todayPaceText}}</text>
+        </view>
+      </view>
+      <button class="btn-primary action-btn" bindtap="toggleTodayTask">{{todayCheckinButtonText}}</button>
+    </block>
+    <block wx:elif="{{hasTodayMessage}}">
+      <view class="empty-text">{{todayTask.message}}</view>
+    </block>
+    <block wx:if="{{!hasTodaySession && !hasTodayMessage}}">
+      <view class="empty-text">请先在“计划”页选择训练计划。</view>
+    </block>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">天气与建议</view>
+    <view class="weather-head" wx:if="{{weather}}">
+      <view class="weather-icon">{{weather.weatherIcon || "🌤️"}}</view>
+      <view class="weather-main-wrap">
+        <view class="weather-city">{{weather.city || "当前城市"}} {{weather.weatherText}}</view>
+        <view class="weather-metrics">
+          <text class="weather-temp">{{weather.temperature}}°</text>
+          <text class="weather-extra">💧 {{weather.humidity || "--"}}% 体感 {{weather.apparentTemperature}}°</text>
+        </view>
+      </view>
+      <view class="weather-tag">{{weatherRiskTagText}}</view>
+    </view>
+    <view class="weather-tip-box">{{weather ? weather.tip : "天气数据获取中..."}}</view>
+    <view class="muted weather-source" wx:if="{{weatherSourceText}}">{{weatherSourceText}}</view>
+  </view>
+</view>

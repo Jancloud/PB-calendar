@@ -1,0 +1,276 @@
+.top-chips {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 14rpx;
+}
+
+.chip {
+  flex: 1;
+  text-align: center;
+  height: 58rpx;
+  line-height: 58rpx;
+  background: #1a2222;
+  border: 2rpx solid #2a3434;
+  color: #d7e1df;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+
+.target-race-panel {
+  margin-bottom: 16rpx;
+}
+
+.home-target-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24rpx;
+  padding: 18rpx 20rpx;
+  margin-bottom: 10rpx;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #b8e24d 0%, #b2dd46 58%, #aed941 100%);
+  border: 2rpx solid #a2cd39;
+  box-shadow: 0 12rpx 28rpx rgba(111, 142, 32, 0.28);
+}
+
+.home-target-card::after {
+  content: "";
+  position: absolute;
+  top: -40rpx;
+  right: -20rpx;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.target-icon {
+  font-size: 44rpx;
+  margin-right: 14rpx;
+  z-index: 1;
+}
+
+.target-main {
+  flex: 1;
+  min-width: 0;
+  z-index: 1;
+}
+
+.home-target-name {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #172108;
+  line-height: 1.1;
+}
+
+.home-target-count {
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: #304418;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.home-target-weeks {
+  z-index: 1;
+  flex-shrink: 0;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1c290d;
+  padding: 6rpx 14rpx;
+  margin-left: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(129, 166, 45, 0.34);
+  border: 2rpx solid rgba(96, 126, 28, 0.34);
+}
+
+.section-card {
+  background: #151b1b;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.task-type {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.task-day {
+  font-size: 24rpx;
+  color: #90a49f;
+}
+
+.task-desc {
+  margin-top: 10rpx;
+  color: #c2cdc9;
+  line-height: 1.5;
+}
+
+.task-detail {
+  margin-top: 14rpx;
+  display: flex;
+  gap: 12rpx;
+}
+
+.task-item {
+  flex: 1;
+  background: #111716;
+  border: 2rpx solid #2a3434;
+  border-radius: 14rpx;
+  padding: 12rpx;
+}
+
+.task-item-label {
+  display: block;
+  font-size: 22rpx;
+  color: #8fa39f;
+}
+
+.task-item-value {
+  margin-top: 4rpx;
+  display: block;
+  font-size: 30rpx;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.action-btn {
+  margin-top: 16rpx;
+}
+
+.taper-reminder-card {
+  border: 2rpx solid rgba(232, 159, 74, 0.4);
+  background: linear-gradient(135deg, rgba(232, 159, 74, 0.15) 0%, rgba(24, 27, 27, 1) 72%);
+}
+
+.taper-reminder-link {
+  color: #f2bc77;
+  font-size: 24rpx;
+}
+
+.taper-reminder-race {
+  margin-top: 8rpx;
+  color: #fff2dd;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.taper-reminder-text {
+  margin-top: 8rpx;
+  color: #f3c98f;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.weather-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.weather-icon {
+  width: 88rpx;
+  font-size: 62rpx;
+  text-align: center;
+  margin-right: 8rpx;
+}
+
+.weather-main-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-city {
+  color: #dfe8f8;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.weather-metrics {
+  margin-top: 6rpx;
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.weather-temp {
+  color: #7f4cff;
+  font-size: 72rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.weather-extra {
+  color: #b6c5dc;
+  font-size: 30rpx;
+}
+
+.weather-tag {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: #283232;
+  color: #cdd8d5;
+  white-space: nowrap;
+}
+
+.weather-source {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #93a49f;
+}
+
+.weather-tip-box {
+  margin-top: 8rpx;
+  background: rgba(232, 159, 74, 0.12);
+  border-left: 6rpx solid #e89f4a;
+  border-radius: 12rpx;
+  padding: 14rpx 14rpx 14rpx 16rpx;
+  color: #f2c47f;
+  line-height: 1.5;
+}
+
+.ai-card {
+  margin-bottom: 8rpx;
+}
+
+.ai-head {
+  margin-bottom: 6rpx;
+}
+
+.ai-badge {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: #3a2b1f;
+  color: #f1b366;
+}
+
+.ai-desc {
+  color: #c7d2cf;
+  line-height: 1.5;
+}
+
+.ai-tags {
+  display: flex;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.ai-tag {
+  font-size: 22rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  background: #111716;
+  border: 2rpx solid #2a3434;
+  color: #d7e1df;
+}
